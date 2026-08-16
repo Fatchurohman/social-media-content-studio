@@ -1,0 +1,2959 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7c3aed">
+
+<title>Social Media Content Studio</title>
+
+<style>
+:root{
+    --primary:#7c3aed;
+    --primary2:#a855f7;
+    --bg:#f5f3ff;
+    --card:#ffffff;
+    --text:#1f2937;
+    --muted:#6b7280;
+    --border:#e5e7eb;
+    --danger:#dc2626;
+    --success:#059669;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+button,
+input,
+select,
+textarea{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.app{
+    max-width:760px;
+    min-height:100vh;
+    margin:auto;
+    background:var(--bg);
+}
+
+/* =========================
+   DEVELOPER BAR
+========================= */
+
+.topbar{
+    background:linear-gradient(
+        135deg,
+        #5b21b6,
+        #9333ea
+    );
+
+    color:white;
+    padding:10px 16px;
+}
+
+.dev{
+    display:flex;
+    align-items:center;
+    gap:9px;
+
+    font-size:13px;
+    font-weight:700;
+}
+
+.pulse{
+    width:10px;
+    height:10px;
+
+    border-radius:50%;
+
+    background:#86efac;
+
+    box-shadow:
+        0 0 0 0 rgba(134,239,172,.8);
+
+    animation:pulse 1.4s infinite;
+}
+
+@keyframes pulse{
+
+    0%{
+        box-shadow:
+            0 0 0 0 rgba(134,239,172,.8);
+
+        opacity:.6;
+    }
+
+    70%{
+        box-shadow:
+            0 0 0 9px rgba(134,239,172,0);
+
+        opacity:1;
+    }
+
+    100%{
+        box-shadow:
+            0 0 0 0 rgba(134,239,172,0);
+
+        opacity:.6;
+    }
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+    color:white;
+
+    padding:
+        22px
+        18px
+        25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #c026d3
+        );
+
+    border-radius:
+        0
+        0
+        28px
+        28px;
+}
+
+h1{
+    margin:0 0 5px;
+
+    font-size:25px;
+}
+
+.tagline{
+    font-size:14px;
+    opacity:.9;
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+main{
+    padding:
+        16px
+        14px
+        90px;
+}
+
+
+/* =========================
+   NAV
+========================= */
+
+.nav{
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:8px;
+
+    margin-bottom:15px;
+}
+
+.nav button{
+    border:
+        1px solid var(--border);
+
+    background:white;
+
+    border-radius:13px;
+
+    padding:10px 5px;
+
+    color:#555;
+
+    font-size:12px;
+
+    font-weight:700;
+}
+
+.nav button.active{
+    background:#ede9fe;
+    color:#6d28d9;
+    border-color:#c4b5fd;
+}
+
+.nav span{
+    display:block;
+
+    font-size:19px;
+
+    margin-bottom:3px;
+}
+
+
+/* =========================
+   PANEL
+========================= */
+
+.panel{
+    display:none;
+}
+
+.panel.active{
+    display:block;
+}
+
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+    background:var(--card);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:18px;
+
+    padding:16px;
+
+    margin-bottom:13px;
+
+    box-shadow:
+        0 3px 12px
+        rgba(31,41,55,.05);
+}
+
+.card h2{
+    margin:
+        0
+        0
+        13px;
+
+    font-size:18px;
+}
+
+.card h3{
+    font-size:15px;
+
+    margin:
+        16px
+        0
+        8px;
+}
+
+
+/* =========================
+   FORM
+========================= */
+
+label{
+    display:block;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    margin:
+        11px
+        0
+        6px;
+}
+
+input,
+select,
+textarea{
+
+    width:100%;
+
+    border:
+        1px solid #d1d5db;
+
+    border-radius:11px;
+
+    padding:11px;
+
+    background:white;
+
+    color:var(--text);
+
+    outline:none;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+
+    border-color:#8b5cf6;
+
+    box-shadow:
+        0 0 0 3px
+        #ede9fe;
+}
+
+textarea{
+
+    min-height:115px;
+
+    resize:vertical;
+}
+
+.row{
+
+    display:grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:10px;
+}
+
+
+/* =========================
+   PLATFORM
+========================= */
+
+.platforms{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:7px;
+}
+
+.chip{
+
+    border:
+        1px solid #d1d5db;
+
+    background:white;
+
+    border-radius:999px;
+
+    padding:
+        8px
+        11px;
+
+    font-size:12px;
+}
+
+.chip.selected{
+
+    background:#ede9fe;
+
+    border-color:#8b5cf6;
+
+    color:#6d28d9;
+
+    font-weight:700;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.primary{
+
+    width:100%;
+
+    border:0;
+
+    border-radius:12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #a855f7
+        );
+
+    color:white;
+
+    padding:13px;
+
+    font-weight:800;
+
+    margin-top:15px;
+}
+
+.secondary{
+
+    border:
+        1px solid #c4b5fd;
+
+    background:#f5f3ff;
+
+    color:#6d28d9;
+
+    border-radius:10px;
+
+    padding:9px 11px;
+
+    font-weight:700;
+}
+
+.danger{
+
+    border:0;
+
+    background:#fee2e2;
+
+    color:#b91c1c;
+
+    border-radius:9px;
+
+    padding:8px 10px;
+
+    font-weight:700;
+}
+
+
+/* =========================
+   RESULT
+========================= */
+
+.result{
+
+    background:#fafafa;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:13px;
+
+    padding:12px;
+
+    margin-top:10px;
+
+    position:relative;
+}
+
+.result strong{
+
+    font-size:13px;
+}
+
+.result p{
+
+    font-size:14px;
+
+    line-height:1.55;
+
+    white-space:pre-wrap;
+
+    margin:
+        8px
+        0
+        0;
+
+    padding-right:52px;
+}
+
+.copy{
+
+    position:absolute;
+
+    right:8px;
+    top:8px;
+
+    border:0;
+
+    background:#ede9fe;
+
+    color:#6d28d9;
+
+    border-radius:8px;
+
+    padding:
+        6px
+        8px;
+
+    font-size:11px;
+
+    font-weight:700;
+}
+
+
+/* =========================
+   ACTIONS
+========================= */
+
+.actions{
+
+    display:flex;
+
+    gap:7px;
+
+    flex-wrap:wrap;
+
+    margin-top:12px;
+}
+
+.actions button{
+
+    flex:1;
+
+    min-width:110px;
+}
+
+
+/* =========================
+   SCORE
+========================= */
+
+.score{
+
+    font-size:32px;
+
+    font-weight:900;
+
+    color:#7c3aed;
+
+    text-align:center;
+
+    padding:12px;
+}
+
+.scorebar{
+
+    height:9px;
+
+    background:#e5e7eb;
+
+    border-radius:99px;
+
+    overflow:hidden;
+}
+
+.scorebar i{
+
+    display:block;
+
+    height:100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #7c3aed,
+            #c026d3
+        );
+
+    width:0;
+
+    transition:.5s;
+}
+
+
+/* =========================
+   STATISTIC
+========================= */
+
+.statgrid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:8px;
+}
+
+.stat{
+
+    background:#fafafa;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:12px;
+
+    padding:11px;
+
+    text-align:center;
+}
+
+.stat b{
+
+    font-size:20px;
+
+    display:block;
+
+    color:#7c3aed;
+}
+
+.stat small{
+
+    color:var(--muted);
+}
+
+
+/* =========================
+   COLLECTION
+========================= */
+
+.item{
+
+    border:
+        1px solid var(--border);
+
+    border-radius:13px;
+
+    padding:12px;
+
+    margin-top:9px;
+}
+
+.item h3{
+
+    margin:
+        0
+        0
+        5px;
+
+    font-size:15px;
+}
+
+.item small{
+
+    color:var(--muted);
+}
+
+.item p{
+
+    font-size:13px;
+
+    line-height:1.45;
+}
+
+.empty{
+
+    text-align:center;
+
+    padding:28px 10px;
+
+    color:var(--muted);
+}
+
+
+/* =========================
+   TOAST
+========================= */
+
+.toast{
+
+    position:fixed;
+
+    left:50%;
+
+    bottom:75px;
+
+    transform:
+        translateX(-50%)
+        translateY(20px);
+
+    background:#111827;
+
+    color:white;
+
+    padding:
+        10px
+        15px;
+
+    border-radius:10px;
+
+    font-size:13px;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:.25s;
+
+    z-index:99;
+}
+
+.toast.show{
+
+    opacity:1;
+
+    transform:
+        translateX(-50%)
+        translateY(0);
+}
+
+
+/* =========================
+   BOTTOM NAV
+========================= */
+
+.bottom{
+
+    position:fixed;
+
+    bottom:0;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:min(760px,100%);
+
+    background:white;
+
+    border-top:
+        1px solid var(--border);
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    padding:
+        7px
+        8px
+        calc(
+            7px +
+            env(safe-area-inset-bottom)
+        );
+
+    z-index:20;
+}
+
+.bottom button{
+
+    border:0;
+
+    background:transparent;
+
+    color:#6b7280;
+
+    font-size:11px;
+}
+
+.bottom button.active{
+
+    color:#7c3aed;
+
+    font-weight:800;
+}
+
+.bottom span{
+
+    display:block;
+
+    font-size:19px;
+}
+
+
+@media(min-width:600px){
+
+    main{
+        padding:20px;
+    }
+
+    .nav button{
+        font-size:13px;
+    }
+
+    .bottom{
+        display:none;
+    }
+
+}
+</style>
+</head>
+
+
+<body>
+
+<div class="app">
+
+    <!-- =========================
+         DEVELOPER
+    ========================== -->
+
+    <div class="topbar">
+
+        <div class="dev">
+
+            <i class="pulse"></i>
+
+            Developer : fatur62
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header>
+
+        <h1>
+            🚀 Social Media Content Studio
+        </h1>
+
+        <div class="tagline">
+            Satu Ide → Jadi Konten Siap Posting
+        </div>
+
+    </header>
+
+
+    <main>
+
+
+        <!-- =========================
+             NAV
+        ========================== -->
+
+        <div class="nav">
+
+            <button
+                class="active"
+                data-tab="home">
+
+                <span>🏠</span>
+
+                Home
+
+            </button>
+
+
+            <button data-tab="create">
+
+                <span>✍️</span>
+
+                Buat
+
+            </button>
+
+
+            <button data-tab="hook">
+
+                <span>🎯</span>
+
+                Hook
+
+            </button>
+
+
+            <button data-tab="collection">
+
+                <span>💾</span>
+
+                Koleksi
+
+            </button>
+
+        </div>
+
+
+
+        <!-- =========================
+             HOME
+        ========================== -->
+
+        <section
+            id="home"
+            class="panel active">
+
+            <div class="card">
+
+                <h2>
+                    Selamat datang 👋
+                </h2>
+
+                <p
+                    style="
+                    color:var(--muted);
+                    line-height:1.5
+                    ">
+
+                    Buat caption, hook, CTA,
+                    hashtag, ide video,
+                    dan cek kualitas konten
+                    dari satu aplikasi.
+
+                </p>
+
+
+                <div class="statgrid">
+
+                    <div class="stat">
+
+                        <b id="statContents">
+                            0
+                        </b>
+
+                        <small>
+                            Konten
+                        </small>
+
+                    </div>
+
+
+                    <div class="stat">
+
+                        <b id="statHooks">
+                            0
+                        </b>
+
+                        <small>
+                            Hook
+                        </small>
+
+                    </div>
+
+
+                    <div class="stat">
+
+                        <b id="statTags">
+                            0
+                        </b>
+
+                        <small>
+                            Hashtag
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <h2>
+                    ⚡ Mulai cepat
+                </h2>
+
+                <button
+                    class="primary"
+                    onclick="showTab('create')">
+
+                    ✍️ Buat Konten Sekarang
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             CREATE
+        ========================== -->
+
+        <section
+            id="create"
+            class="panel">
+
+            <div class="card">
+
+                <h2>
+                    ✍️ Content Generator
+                </h2>
+
+
+                <label>
+                    Topik / Ide Konten
+                </label>
+
+                <input
+                    id="topic"
+                    placeholder="Contoh: HUT RI ke-81">
+
+
+                <div class="row">
+
+                    <div>
+
+                        <label>
+                            Kategori
+                        </label>
+
+                        <select id="category">
+
+                            <option>Umum</option>
+                            <option>Motivasi</option>
+                            <option>Agama</option>
+                            <option>Pendidikan</option>
+                            <option>Bisnis</option>
+                            <option>Produk</option>
+                            <option>Keluarga</option>
+                            <option>Teknologi</option>
+                            <option>Hiburan</option>
+                            <option>Nasional</option>
+                            <option>Lifestyle</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div>
+
+                        <label>
+                            Gaya
+                        </label>
+
+                        <select id="style">
+
+                            <option>
+                                Inspiratif
+                            </option>
+
+                            <option>
+                                Santai
+                            </option>
+
+                            <option>
+                                Formal
+                            </option>
+
+                            <option>
+                                Persuasif
+                            </option>
+
+                            <option>
+                                Lucu
+                            </option>
+
+                            <option>
+                                Emosional
+                            </option>
+
+                            <option>
+                                Religius
+                            </option>
+
+                            <option>
+                                Profesional
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <label>
+                    Platform
+                </label>
+
+
+                <div
+                    class="platforms"
+                    id="platforms">
+
+
+                    <button
+                        class="chip selected"
+                        data-platform="Facebook">
+
+                        Facebook
+
+                    </button>
+
+
+                    <button
+                        class="chip"
+                        data-platform="Instagram">
+
+                        Instagram
+
+                    </button>
+
+
+                    <button
+                        class="chip"
+                        data-platform="TikTok">
+
+                        TikTok
+
+                    </button>
+
+
+                    <button
+                        class="chip"
+                        data-platform="YouTube Shorts">
+
+                        YouTube
+
+                    </button>
+
+
+                    <button
+                        class="chip"
+                        data-platform="WhatsApp">
+
+                        WhatsApp
+
+                    </button>
+
+
+                    <button
+                        class="chip"
+                        data-platform="X">
+
+                        X
+
+                    </button>
+
+
+                </div>
+
+
+                <div class="row">
+
+                    <div>
+
+                        <label>
+                            Tujuan
+                        </label>
+
+                        <select id="purpose">
+
+                            <option>
+                                Informasi
+                            </option>
+
+                            <option>
+                                Edukasi
+                            </option>
+
+                            <option>
+                                Promosi
+                            </option>
+
+                            <option>
+                                Engagement
+                            </option>
+
+                            <option>
+                                Inspirasi
+                            </option>
+
+                            <option>
+                                Menghibur
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div>
+
+                        <label>
+                            Panjang
+                        </label>
+
+                        <select id="length">
+
+                            <option>
+                                Pendek
+                            </option>
+
+                            <option selected>
+                                Sedang
+                            </option>
+
+                            <option>
+                                Panjang
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="primary"
+                    onclick="generateContent()">
+
+                    🚀 GENERATE KONTEN
+
+                </button>
+
+            </div>
+
+
+            <div id="contentResult"></div>
+
+        </section>
+
+
+
+        <!-- =========================
+             HOOK
+        ========================== -->
+
+        <section
+            id="hook"
+            class="panel">
+
+
+            <div class="card">
+
+                <h2>
+                    🎯 Hook & CTA Generator
+                </h2>
+
+
+                <label>
+                    Topik
+                </label>
+
+                <input
+                    id="hookTopic"
+                    placeholder="Masukkan topik...">
+
+
+                <label>
+                    Gaya
+                </label>
+
+                <select id="hookStyle">
+
+                    <option>
+                        Inspiratif
+                    </option>
+
+                    <option>
+                        Santai
+                    </option>
+
+                    <option>
+                        Persuasif
+                    </option>
+
+                    <option>
+                        Emosional
+                    </option>
+
+                    <option>
+                        Lucu
+                    </option>
+
+                </select>
+
+
+                <button
+                    class="primary"
+                    onclick="generateHooks()">
+
+                    🎯 BUAT 5 HOOK
+
+                </button>
+
+
+                <div id="hookResult"></div>
+
+
+                <h3>
+                    📢 CTA
+                </h3>
+
+
+                <button
+                    class="secondary"
+                    onclick="generateCTA()">
+
+                    Buat CTA
+
+                </button>
+
+
+                <div id="ctaResult"></div>
+
+            </div>
+
+
+
+            <!-- HASHTAG -->
+
+            <div class="card">
+
+                <h2>
+                    #️⃣ Hashtag Generator
+                </h2>
+
+
+                <label>
+                    Topik
+                </label>
+
+                <input
+                    id="tagTopic"
+                    placeholder="Contoh: kemerdekaan Indonesia">
+
+
+                <div class="row">
+
+                    <div>
+
+                        <label>
+                            Kategori
+                        </label>
+
+                        <select id="tagCategory">
+
+                            <option>Umum</option>
+                            <option>Motivasi</option>
+                            <option>Agama</option>
+                            <option>Bisnis</option>
+                            <option>Nasional</option>
+                            <option>Produk</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div>
+
+                        <label>
+                            Jumlah
+                        </label>
+
+                        <select id="tagCount">
+
+                            <option>5</option>
+
+                            <option selected>
+                                10
+                            </option>
+
+                            <option>
+                                15
+                            </option>
+
+                            <option>
+                                20
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="primary"
+                    onclick="generateTags()">
+
+                    #️⃣ GENERATE HASHTAG
+
+                </button>
+
+
+                <div id="tagResult"></div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             COLLECTION
+        ========================== -->
+
+        <section
+            id="collection"
+            class="panel">
+
+
+            <div class="card">
+
+                <h2>
+                    💾 Koleksi Saya
+                </h2>
+
+
+                <input
+                    id="searchCollection"
+                    oninput="renderCollection()"
+                    placeholder="🔎 Cari konten...">
+
+
+                <div id="collectionList"></div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================
+         BOTTOM NAV
+    ========================== -->
+
+    <div class="bottom">
+
+        <button
+            class="active"
+            data-tab="home">
+
+            <span>🏠</span>
+
+            Home
+
+        </button>
+
+
+        <button data-tab="create">
+
+            <span>✍️</span>
+
+            Buat
+
+        </button>
+
+
+        <button data-tab="hook">
+
+            <span>🎯</span>
+
+            Hook
+
+        </button>
+
+
+        <button data-tab="collection">
+
+            <span>💾</span>
+
+            Koleksi
+
+        </button>
+
+    </div>
+
+
+    <div
+        id="toast"
+        class="toast">
+    </div>
+
+</div>
+
+
+
+<script>
+
+/* =====================================================
+   CONFIG
+===================================================== */
+
+const STORAGE_KEY =
+    "social_media_content_fatur62_v1";
+
+
+let currentContent = null;
+
+
+/* =====================================================
+   TEMPLATE HOOK
+===================================================== */
+
+const HOOKS = [
+
+    "Tahukah kamu, ada satu hal tentang {topic} yang sering kita lupakan?",
+
+    "Jangan lewatkan ini sebelum kamu mengambil keputusan tentang {topic}.",
+
+    "Kalau kamu sedang memikirkan {topic}, baca sampai selesai.",
+
+    "Ternyata, {topic} tidak sesederhana yang kita kira.",
+
+    "Ada pelajaran penting dari {topic} yang layak kita renungkan.",
+
+    "Berbicara tentang {topic}, ada satu pertanyaan menarik: sudahkah kita...",
+
+    "Kadang kita baru memahami arti {topic} setelah mengalaminya sendiri.",
+
+    "Jangan hanya melihat {topic} dari satu sisi.",
+
+    "Hal kecil tentang {topic} ini bisa memberikan dampak besar.",
+
+    "Kalau menurutmu {topic} penting, simpan tulisan ini."
+
+];
+
+
+/* =====================================================
+   CTA
+===================================================== */
+
+const CTAS = [
+
+    "Bagaimana menurutmu? Tulis pendapatmu di kolom komentar.",
+
+    "Setuju? Bagikan agar semakin banyak yang mendapatkan manfaat.",
+
+    "Tag teman yang menurutmu perlu membaca ini.",
+
+    "Simpan postingan ini agar bisa kamu baca kembali.",
+
+    "Kalau kamu punya pengalaman tentang hal ini, ceritakan di komentar.",
+
+    "Menurutmu, apa yang paling penting dari topik ini?",
+
+    "Bagikan pendapatmu. Kita diskusi dengan santai.",
+
+    "Semoga bermanfaat. Jangan lupa bagikan kepada orang terdekat."
+
+];
+
+
+/* =====================================================
+   CAPTION TEMPLATE
+===================================================== */
+
+const CAPTION = [
+
+    "Setiap hal memiliki makna jika kita mau melihatnya lebih dalam. {topic} bukan sekadar sebuah topik untuk dibicarakan, tetapi bisa menjadi pengingat untuk terus belajar, memperbaiki diri, dan melakukan hal yang bermanfaat.",
+
+    "Kadang kita terlalu sibuk dengan rutinitas sampai lupa memperhatikan hal sederhana. {topic} mengajarkan bahwa perubahan besar sering dimulai dari langkah kecil yang dilakukan dengan konsisten.",
+
+    "Di balik {topic}, ada banyak pelajaran yang bisa kita ambil. Tidak harus sempurna untuk memulai. Yang penting adalah terus bergerak, belajar, dan memberikan manfaat bagi orang lain.",
+
+    "Semoga pembahasan tentang {topic} ini menjadi pengingat sederhana untuk kita semua. Karena sebuah ide akan menjadi berarti ketika diwujudkan dalam tindakan nyata."
+
+];
+
+
+/* =====================================================
+   HASHTAG DATABASE
+===================================================== */
+
+const TAGBANK = {
+
+    Umum:[
+        "inspirasi",
+        "motivasi",
+        "tips",
+        "informasi",
+        "kontenpositif",
+        "kontenharian",
+        "berbagimanfaat",
+        "inspirasihariini"
+    ],
+
+    Motivasi:[
+        "motivasi",
+        "semangat",
+        "inspirasihidup",
+        "katabijak",
+        "sukses",
+        "pantangmenyerah",
+        "mindset"
+    ],
+
+    Agama:[
+        "islam",
+        "kajianislam",
+        "dakwah",
+        "nasihat",
+        "hikmah",
+        "renungan",
+        "muslim",
+        "berbagikebaikan"
+    ],
+
+    Bisnis:[
+        "bisnis",
+        "usahakecil",
+        "umkm",
+        "jualanonline",
+        "marketing",
+        "entrepreneur",
+        "bisnisindonesia"
+    ],
+
+    Nasional:[
+        "indonesia",
+        "indonesiamaju",
+        "nasional",
+        "merahputih",
+        "kemerdekaan",
+        "hutri",
+        "cintatanahair"
+    ],
+
+    Produk:[
+        "produk",
+        "promosi",
+        "jualan",
+        "rekomendasi",
+        "produklokal",
+        "belanjaonline",
+        "umkmindonesia"
+    ]
+
+};
+
+
+/* =====================================================
+   STORAGE
+===================================================== */
+
+function getData(){
+
+    try{
+
+        return JSON.parse(
+            localStorage.getItem(STORAGE_KEY)
+            || "[]"
+        );
+
+    }catch(error){
+
+        return [];
+
+    }
+
+}
+
+
+function saveData(data){
+
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(data)
+    );
+
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+function toast(message){
+
+    const element =
+        document.getElementById("toast");
+
+    element.textContent = message;
+
+    element.classList.add("show");
+
+    setTimeout(()=>{
+
+        element.classList.remove("show");
+
+    },1800);
+
+}
+
+
+/* =====================================================
+   TAB
+===================================================== */
+
+function showTab(id){
+
+    document
+        .querySelectorAll(".panel")
+        .forEach(panel=>{
+
+            panel.classList.remove("active");
+
+        });
+
+
+    const target =
+        document.getElementById(id);
+
+    if(target){
+
+        target.classList.add("active");
+
+    }
+
+
+    document
+        .querySelectorAll("[data-tab]")
+        .forEach(button=>{
+
+            button.classList.toggle(
+                "active",
+                button.dataset.tab === id
+            );
+
+        });
+
+
+    if(id === "collection"){
+
+        renderCollection();
+
+    }
+
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =====================================================
+   TAB EVENTS
+===================================================== */
+
+document
+    .querySelectorAll("[data-tab]")
+    .forEach(button=>{
+
+        button.addEventListener(
+            "click",
+            ()=>showTab(button.dataset.tab)
+        );
+
+    });
+
+
+/* =====================================================
+   PLATFORM
+===================================================== */
+
+document
+    .querySelectorAll(".chip")
+    .forEach(button=>{
+
+        button.addEventListener(
+            "click",
+            ()=>{
+
+                button.classList.toggle(
+                    "selected"
+                );
+
+            }
+        );
+
+    });
+
+
+function selectedPlatforms(){
+
+    return [
+
+        ...document
+            .querySelectorAll(
+                ".chip.selected"
+            )
+
+    ].map(
+        element =>
+            element.dataset.platform
+    );
+
+}
+
+
+/* =====================================================
+   RANDOM
+===================================================== */
+
+function pick(array){
+
+    return array[
+        Math.floor(
+            Math.random() *
+            array.length
+        )
+    ];
+
+}
+
+
+/* =====================================================
+   PERSONALIZE
+===================================================== */
+
+function personalize(text,topic){
+
+    return text.replaceAll(
+        "{topic}",
+        topic
+    );
+
+}
+
+
+/* =====================================================
+   ESCAPE HTML
+===================================================== */
+
+function escapeHTML(text){
+
+    return text.replace(
+        /[&<>"']/g,
+        char=>({
+
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#039;"
+
+        }[char])
+    );
+
+}
+
+
+/* =====================================================
+   HASHTAG ENGINE
+===================================================== */
+
+function makeTags(
+    topic,
+    category,
+    count
+){
+
+    let base =
+        topic
+        .toLowerCase()
+        .replace(
+            /[^a-z0-9À-ÿ\s]/gi,
+            ""
+        )
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+
+
+    let words = [
+
+        ...base,
+
+        ...(TAGBANK[category]
+            || TAGBANK.Umum)
+
+    ];
+
+
+    let tags = [];
+
+
+    words.forEach(word=>{
+
+        const tag =
+            "#" +
+            word.replace(
+                /\s+/g,
+                ""
+            );
+
+
+        if(!tags.includes(tag)){
+
+            tags.push(tag);
+
+        }
+
+    });
+
+
+    if(topic){
+
+        const topicTag =
+            "#" +
+            topic
+                .toLowerCase()
+                .replace(
+                    /[^a-z0-9À-ÿ]/gi,
+                    ""
+                )
+                .slice(0,40);
+
+
+        tags.unshift(topicTag);
+
+    }
+
+
+    return [
+
+        ...new Set(tags)
+
+    ].slice(0,count);
+
+}
+
+
+/* =====================================================
+   CONTENT SCORE
+===================================================== */
+
+function scoreContent(
+    hook,
+    caption,
+    cta,
+    tags,
+    platform
+){
+
+    let score = 0;
+
+
+    if(hook.length >= 35){
+
+        score += 20;
+
+    }else{
+
+        score += 12;
+
+    }
+
+
+    if(
+        caption.length >= 120 &&
+        caption.length <= 900
+    ){
+
+        score += 20;
+
+    }else{
+
+        score += 14;
+
+    }
+
+
+    if(cta.length > 20){
+
+        score += 15;
+
+    }
+
+
+    if(tags.length >= 5){
+
+        score += 15;
+
+    }
+
+
+    if(/[?!]/.test(hook)){
+
+        score += 10;
+
+    }else{
+
+        score += 5;
+
+    }
+
+
+    if(platform){
+
+        score += 10;
+
+    }
+
+
+    score += 10;
+
+
+    return Math.min(
+        100,
+        score
+    );
+
+}
+
+
+/* =====================================================
+   RESULT BOX
+===================================================== */
+
+function resultBox(
+    title,
+    text
+){
+
+    return `
+
+        <div class="result">
+
+            <button
+                class="copy"
+                onclick='copyText(${JSON.stringify(text)})'>
+
+                COPY
+
+            </button>
+
+            <strong>
+                ${title}
+            </strong>
+
+            <p>
+                ${escapeHTML(text)}
+            </p>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   COPY
+===================================================== */
+
+async function copyText(text){
+
+    try{
+
+        await navigator
+            .clipboard
+            .writeText(text);
+
+        toast("✅ Berhasil disalin");
+
+    }catch(error){
+
+        toast(
+            "Salin manual dari teks"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   GENERATE CONTENT
+===================================================== */
+
+function generateContent(){
+
+    const topic =
+        document
+            .getElementById("topic")
+            .value
+            .trim()
+        ||
+        "kehidupan sehari-hari";
+
+
+    const category =
+        document
+            .getElementById("category")
+            .value;
+
+
+    const style =
+        document
+            .getElementById("style")
+            .value;
+
+
+    const platforms =
+        selectedPlatforms();
+
+
+    const platform =
+        platforms[0]
+        ||
+        "Facebook";
+
+
+    let hook =
+        personalize(
+            pick(HOOKS),
+            topic
+        );
+
+
+    let caption =
+        personalize(
+            pick(CAPTION),
+            topic
+        );
+
+
+    /* STYLE */
+
+    if(style === "Santai"){
+
+        caption +=
+            " Santai saja, yang penting kita terus belajar dan berkembang.";
+
+    }
+
+
+    if(style === "Formal"){
+
+        caption =
+            "Mari kita melihat " +
+            topic +
+            " secara lebih bijak. " +
+            caption;
+
+    }
+
+
+    if(style === "Lucu"){
+
+        caption +=
+            " 😄 Kadang hidup memang punya cara unik untuk mengajarkan kita sesuatu.";
+
+    }
+
+
+    if(style === "Emosional"){
+
+        caption +=
+            " Semoga pesan sederhana ini menyentuh hati dan memberi arti bagi kita semua.";
+
+    }
+
+
+    if(style === "Religius"){
+
+        caption +=
+            " Semoga apa yang kita lakukan membawa kebaikan dan keberkahan.";
+
+    }
+
+
+    const cta =
+        pick(CTAS);
+
+
+    const tags =
+        makeTags(
+            topic,
+            category,
+            10
+        );
+
+
+    const video =
+        `Buka dengan hook: "${hook}"
+
+Lanjutkan dengan 2–3 poin utama tentang ${topic}.
+
+Tutup dengan CTA:
+"${cta}"`;
+
+
+    const thumbnail =
+        topic.length > 34
+        ? topic.slice(0,34) + "…"
+        : topic;
+
+
+    const score =
+        scoreContent(
+            hook,
+            caption,
+            cta,
+            tags,
+            platform
+        );
+
+
+    currentContent = {
+
+        id:null,
+
+        title:topic,
+
+        topic,
+
+        category,
+
+        style,
+
+        purpose:
+            document
+                .getElementById("purpose")
+                .value,
+
+        platform,
+
+        platforms,
+
+        hook,
+
+        caption,
+
+        cta,
+
+        hashtags:
+            tags.join(" "),
+
+        video,
+
+        thumb:thumbnail,
+
+        score,
+
+        created:
+            new Date().toISOString()
+
+    };
+
+
+    document
+        .getElementById("contentResult")
+        .innerHTML = `
+
+        <div class="card">
+
+            <h2>
+                ✨ Hasil Konten
+            </h2>
+
+            ${resultBox(
+                "🎯 HOOK",
+                hook
+            )}
+
+            ${resultBox(
+                "📝 CAPTION",
+                caption
+            )}
+
+            ${resultBox(
+                "📢 CTA",
+                cta
+            )}
+
+            ${resultBox(
+                "#️⃣ HASHTAG",
+                tags.join(" ")
+            )}
+
+            ${resultBox(
+                "🎬 IDE VIDEO",
+                video
+            )}
+
+            ${resultBox(
+                "🖼️ TEKS THUMBNAIL",
+                thumbnail
+            )}
+
+
+            <div class="result">
+
+                <strong>
+                    📊 CONTENT SCORE
+                </strong>
+
+                <div class="score">
+                    ${score}/100
+                </div>
+
+                <div class="scorebar">
+
+                    <i
+                        style="
+                        width:${score}%
+                        ">
+                    </i>
+
+                </div>
+
+            </div>
+
+
+            <div class="actions">
+
+                <button
+                    class="secondary"
+                    onclick="copyAll()">
+
+                    📋 COPY SEMUA
+
+                </button>
+
+
+                <button
+                    class="secondary"
+                    onclick="saveCurrent()">
+
+                    💾 SIMPAN
+
+                </button>
+
+
+                <button
+                    class="secondary"
+                    onclick="shareCurrent()">
+
+                    📤 SHARE
+
+                </button>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   COPY ALL
+===================================================== */
+
+function copyAll(){
+
+    if(!currentContent){
+
+        return;
+
+    }
+
+
+    const x =
+        currentContent;
+
+
+    const text =
+
+`${x.title}
+
+🎯 HOOK
+${x.hook}
+
+📝 CAPTION
+${x.caption}
+
+📢 CTA
+${x.cta}
+
+#️⃣ HASHTAG
+${x.hashtags}
+
+🎬 IDE VIDEO
+${x.video}
+
+🖼️ THUMBNAIL
+${x.thumb}`;
+
+
+    copyText(text);
+
+}
+
+
+/* =====================================================
+   SAVE
+===================================================== */
+
+function saveCurrent(){
+
+    if(!currentContent){
+
+        return;
+
+    }
+
+
+    const data =
+        getData();
+
+
+    currentContent.id =
+        Date.now();
+
+
+    data.unshift(
+        currentContent
+    );
+
+
+    saveData(data);
+
+    updateStats();
+
+    toast(
+        "💾 Konten disimpan"
+    );
+
+}
+
+
+/* =====================================================
+   SHARE
+===================================================== */
+
+async function shareCurrent(){
+
+    if(!currentContent){
+
+        return;
+
+    }
+
+
+    const text =
+        currentContent.caption +
+        "\n\n" +
+        currentContent.hashtags;
+
+
+    if(navigator.share){
+
+        try{
+
+            await navigator.share({
+
+                title:
+                    currentContent.title,
+
+                text
+
+            });
+
+        }catch(error){}
+
+    }else{
+
+        copyText(text);
+
+    }
+
+}
+
+
+/* =====================================================
+   HOOK GENERATOR
+===================================================== */
+
+function generateHooks(){
+
+    const topic =
+        document
+            .getElementById("hookTopic")
+            .value
+            .trim()
+        ||
+        "topik ini";
+
+
+    const hooks = [
+
+        ...HOOKS
+
+    ]
+    .sort(
+        ()=>Math.random() - .5
+    )
+    .slice(0,5)
+    .map(
+        hook =>
+            personalize(
+                hook,
+                topic
+            )
+    );
+
+
+    document
+        .getElementById("hookResult")
+        .innerHTML =
+
+        hooks
+        .map(
+            (hook,index)=>
+
+                resultBox(
+                    "🔥 Hook " +
+                    (index + 1),
+                    hook
+                )
+
+        )
+        .join("");
+
+}
+
+
+/* =====================================================
+   CTA GENERATOR
+===================================================== */
+
+function generateCTA(){
+
+    const ctas = [
+
+        ...CTAS
+
+    ]
+    .sort(
+        ()=>Math.random() - .5
+    )
+    .slice(0,5);
+
+
+    document
+        .getElementById("ctaResult")
+        .innerHTML =
+
+        ctas
+        .map(
+            (cta,index)=>
+
+                resultBox(
+                    "📢 CTA " +
+                    (index + 1),
+                    cta
+                )
+
+        )
+        .join("");
+
+}
+
+
+/* =====================================================
+   HASHTAG GENERATOR
+===================================================== */
+
+function generateTags(){
+
+    const topic =
+        document
+            .getElementById("tagTopic")
+            .value
+            .trim()
+        ||
+        "konten";
+
+
+    const category =
+        document
+            .getElementById("tagCategory")
+            .value;
+
+
+    const count =
+        Number(
+            document
+                .getElementById("tagCount")
+                .value
+        );
+
+
+    const tags =
+        makeTags(
+            topic,
+            category,
+            count
+        );
+
+
+    document
+        .getElementById("tagResult")
+        .innerHTML =
+
+        resultBox(
+            "#️⃣ HASHTAG",
+            tags.join(" ")
+        );
+
+}
+
+
+/* =====================================================
+   COLLECTION
+===================================================== */
+
+function renderCollection(){
+
+    const data =
+        getData();
+
+
+    const query =
+        (
+            document
+                .getElementById(
+                    "searchCollection"
+                )
+                .value
+            ||
+            ""
+        )
+        .toLowerCase();
+
+
+    const list =
+        data.filter(item =>
+
+            (
+                item.title +
+                " " +
+                item.topic +
+                " " +
+                item.category
+            )
+            .toLowerCase()
+            .includes(query)
+
+        );
+
+
+    const element =
+        document
+            .getElementById(
+                "collectionList"
+            );
+
+
+    if(!list.length){
+
+        element.innerHTML = `
+
+            <div class="empty">
+
+                📭 Belum ada
+                konten tersimpan.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    element.innerHTML =
+
+        list.map(item=>`
+
+            <div class="item">
+
+                <h3>
+                    ${escapeHTML(
+                        item.title
+                    )}
+                </h3>
+
+
+                <small>
+
+                    ${escapeHTML(
+                        (
+                            item.platforms ||
+                            []
+                        ).join(", ")
+                    )}
+
+                    ·
+
+                    ${new Date(
+                        item.created
+                    ).toLocaleDateString(
+                        "id-ID"
+                    )}
+
+                </small>
+
+
+                <p>
+
+                    ${escapeHTML(
+                        item.caption
+                        .slice(0,180)
+                    )}
+
+                    ...
+
+                </p>
+
+
+                <div class="actions">
+
+                    <button
+                        class="secondary"
+                        onclick="
+                        loadSaved(
+                            ${item.id}
+                        )">
+
+                        👁️ Lihat
+
+                    </button>
+
+
+                    <button
+                        class="danger"
+                        onclick="
+                        deleteSaved(
+                            ${item.id}
+                        )">
+
+                        Hapus
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        `)
+        .join("");
+
+}
+
+
+/* =====================================================
+   LOAD SAVED
+===================================================== */
+
+function loadSaved(id){
+
+    const item =
+        getData()
+        .find(
+            x => x.id === id
+        );
+
+
+    if(!item){
+
+        return;
+
+    }
+
+
+    currentContent =
+        item;
+
+
+    showTab("create");
+
+
+    document
+        .getElementById(
+            "contentResult"
+        )
+        .innerHTML = `
+
+        <div class="card">
+
+            <h2>
+                💾 Konten Tersimpan
+            </h2>
+
+            ${resultBox(
+                "🎯 HOOK",
+                item.hook
+            )}
+
+            ${resultBox(
+                "📝 CAPTION",
+                item.caption
+            )}
+
+            ${resultBox(
+                "📢 CTA",
+                item.cta
+            )}
+
+            ${resultBox(
+                "#️⃣ HASHTAG",
+                item.hashtags
+            )}
+
+            ${resultBox(
+                "🎬 IDE VIDEO",
+                item.video
+            )}
+
+            ${resultBox(
+                "🖼️ THUMBNAIL",
+                item.thumb
+            )}
+
+
+            <div class="result">
+
+                <strong>
+                    📊 SCORE
+                </strong>
+
+                <div class="score">
+
+                    ${item.score || 0}/100
+
+                </div>
+
+            </div>
+
+
+            <div class="actions">
+
+                <button
+                    class="secondary"
+                    onclick="copyAll()">
+
+                    📋 COPY SEMUA
+
+                </button>
+
+
+                <button
+                    class="secondary"
+                    onclick="shareCurrent()">
+
+                    📤 SHARE
+
+                </button>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   DELETE
+===================================================== */
+
+function deleteSaved(id){
+
+    if(
+        !confirm(
+            "Hapus konten ini?"
+        )
+    ){
+
+        return;
+
+    }
+
+
+    const data =
+        getData()
+        .filter(
+            item =>
+                item.id !== id
+        );
+
+
+    saveData(data);
+
+    renderCollection();
+
+    updateStats();
+
+    toast(
+        "🗑️ Konten dihapus"
+    );
+
+}
+
+
+/* =====================================================
+   STATISTICS
+===================================================== */
+
+function updateStats(){
+
+    const data =
+        getData();
+
+
+    document
+        .getElementById(
+            "statContents"
+        )
+        .textContent =
+            data.length;
+
+
+    document
+        .getElementById(
+            "statHooks"
+        )
+        .textContent =
+            HOOKS.length;
+
+
+    document
+        .getElementById(
+            "statTags"
+        )
+        .textContent =
+
+        Object
+            .values(TAGBANK)
+            .flat()
+            .length;
+
+}
+
+
+/* =====================================================
+   INIT
+===================================================== */
+
+updateStats();
+
+</script>
+
+</body>
+</html>
